@@ -1,0 +1,542 @@
+/*
+ * The look of Sealed Offers: a stationer's desk. Sage paper, near-black ink and
+ * white envelopes. Red (`--chart-1`) is the wax and nothing else: where it
+ * shows, a price is still hidden. Green (`--sidebar-primary`) is the lowest price.
+ */
+
+.so-page {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  max-width: 84rem;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: 1.25rem clamp(1rem, 4vw, 3rem) 3rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.so-page :is(h1, h2, h3, p, ol, ul) {
+  margin: 0;
+}
+
+.so-page :is(ol, ul):not(.st-guide-values) {
+  padding: 0;
+  list-style: none;
+}
+
+.so-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.25rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid var(--foreground);
+}
+
+.so-title h1 {
+  font-size: 1.5rem;
+}
+
+.so-title [data-slot="badge"] {
+  margin-left: auto;
+}
+
+.so-title p {
+  max-width: 68ch;
+  color: var(--muted-foreground);
+}
+
+.so-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 25rem);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.so-main,
+.so-side {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.so-main {
+  gap: 2rem;
+}
+
+.so-missed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* The request ------------------------------------------------------------- */
+
+.so-head {
+  display: grid;
+  gap: 1rem;
+}
+
+.so-head h2 {
+  max-width: 18ch;
+  font-size: clamp(2.25rem, 5.2vw, 4rem);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.so-head h2[data-long] {
+  max-width: none;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.so-above {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+}
+
+.so-badge {
+  height: auto;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+}
+
+.so-parts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.so-parts li {
+  display: grid;
+  align-content: start;
+  padding-top: 0.5rem;
+  border-top: 4px solid var(--border);
+  color: var(--muted-foreground);
+  line-height: 1.35;
+}
+
+.so-parts li[data-past] {
+  border-top-color: var(--input);
+}
+
+.so-parts li[aria-current] {
+  border-top-color: var(--foreground);
+  color: var(--foreground);
+}
+
+.so-parts strong {
+  font-size: 1.125rem;
+}
+
+.so-parts span {
+  font-size: 0.9375rem;
+}
+
+.so-status {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.so-status p {
+  overflow-wrap: anywhere;
+}
+
+.so-status p:first-child {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* The envelopes ----------------------------------------------------------- */
+
+.so-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: 0.75rem 1.25rem;
+  /* An envelope keeps room above it for its open flap. */
+  margin-top: -1.75rem;
+}
+
+.so-offer {
+  min-width: 0;
+  max-width: 15rem;
+  line-height: 1.35;
+}
+
+.so-drawing {
+  position: relative;
+  margin-bottom: 0.5rem;
+  aspect-ratio: 160 / 140;
+}
+
+.so-drawing svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: var(--foreground);
+  stroke-linejoin: round;
+  stroke-width: 1.25;
+}
+
+.so-inside {
+  fill: var(--secondary);
+}
+
+.so-pocket {
+  fill: var(--card);
+}
+
+.so-flap {
+  fill: var(--muted);
+}
+
+.so-back .so-flap {
+  fill: var(--secondary);
+}
+
+.so-fold {
+  fill: none;
+  stroke: var(--input);
+}
+
+.so-wax path {
+  fill: var(--chart-1);
+  stroke: none;
+}
+
+.so-wax circle {
+  fill: none;
+  stroke: var(--card);
+  stroke-width: 1.5;
+}
+
+.so-letter {
+  position: absolute;
+  inset: 10% 9% 14%;
+  padding: 0.6rem 0.4rem 0;
+  border: 1px solid var(--foreground);
+  background: var(--card);
+  color: var(--card-foreground);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1.625rem;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  text-align: center;
+  animation: so-rise 420ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes so-rise {
+  from {
+    transform: translateY(45%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .so-letter {
+    animation: none;
+  }
+}
+
+.so-offer[data-lowest] .so-letter {
+  background: var(--sidebar-primary);
+  color: var(--sidebar-primary-foreground);
+}
+
+.so-offer[data-mine] .so-drawing :is(.so-inside, .so-pocket, .so-flap) {
+  stroke-width: 2.75;
+}
+
+.so-offer[data-state="never"] .so-drawing svg {
+  stroke: var(--input);
+}
+
+.so-offer[data-state="never"] .so-pocket,
+.so-offer[data-state="never"] .so-flap {
+  fill: var(--secondary);
+}
+
+.so-offer[data-state="never"] .so-wax path {
+  fill: var(--chart-5);
+}
+
+.so-offer[data-state="free"] .so-drawing svg {
+  stroke: var(--input);
+  stroke-dasharray: 5 4;
+}
+
+.so-offer[data-state="free"] .so-drawing :is(.so-inside, .so-pocket, .so-flap) {
+  fill: none;
+}
+
+.so-offer[data-state="free"] .so-pocket {
+  display: none;
+}
+
+.so-who {
+  font-weight: 700;
+}
+
+.so-state {
+  color: var(--muted-foreground);
+}
+
+.so-offer[data-lowest] .so-state {
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+.so-print {
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The panels beside the envelopes ------------------------------------------ */
+
+.so-form {
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+  padding: 1.4rem;
+  border: 1.25px solid var(--foreground);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.so-form > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.so-form h3 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  outline: none;
+}
+
+.so-label {
+  font-weight: 700;
+}
+
+.so-form [data-slot="input"] {
+  width: 100%;
+  height: 2.9rem;
+  border-color: var(--input);
+  background: var(--background);
+  font-size: 1.0625rem;
+}
+
+.so-form .so-price {
+  height: 3.75rem;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1.875rem;
+}
+
+.so-form [data-slot="button"] {
+  min-height: 2.9rem;
+  padding-inline: 1.15rem;
+  font-size: 1rem;
+}
+
+.so-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 0.6rem;
+}
+
+.so-hours {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.9rem;
+  width: 100%;
+}
+
+.so-small {
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.so-small:empty {
+  display: none;
+}
+
+.so-line-box {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.so-line-label {
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.so-line {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1.5px dashed var(--foreground);
+  border-radius: var(--radius);
+  background: var(--background);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  user-select: all;
+}
+
+.so-tick {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.so-tick .so-box {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-color: var(--foreground);
+}
+
+.so-check {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.so-check-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.so-fours {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.4rem, 1fr));
+  gap: 0.1rem 0.4rem;
+  max-width: 18rem;
+  margin-top: 0.25rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* Below ------------------------------------------------------------------- */
+
+.so-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 25rem);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.so-next h2 {
+  font-size: 1.625rem;
+}
+
+.so-know {
+  display: grid;
+  gap: 1.1rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--foreground);
+}
+
+.so-know h2 {
+  font-size: 1.625rem;
+}
+
+.so-know ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.25rem 2rem;
+}
+
+.so-know h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+@media (max-width: 60rem) {
+  .so-desk,
+  .so-next {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .so-main {
+    gap: 1.25rem;
+  }
+
+  /* One row to swipe, so that many envelopes never push the person's own offer far down. */
+  .so-row {
+    display: flex;
+    gap: 1rem;
+    margin-top: -0.75rem;
+    margin-inline: calc(-1 * clamp(1rem, 4vw, 3rem));
+    padding: 0.25rem clamp(1rem, 4vw, 3rem) 0.5rem;
+    overflow-x: auto;
+  }
+
+  .so-offer {
+    flex: 0 0 8.25rem;
+  }
+
+  /* Three fit on a phone; with more, the last one in view is cut, which shows that the row goes on. */
+  .so-row:not(:has(> :nth-child(4))) {
+    gap: 0.75rem;
+  }
+
+  .so-row:not(:has(> :nth-child(4))) .so-offer {
+    flex: 0 1 11rem;
+  }
+
+  .so-letter {
+    font-size: 1.1875rem;
+  }
+
+  .so-who {
+    font-size: 0.9375rem;
+  }
+
+  .so-parts span {
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 30rem) {
+  .so-title p {
+    display: none;
+  }
+
+  .so-page {
+    gap: 1.25rem;
+    padding-top: 0.75rem;
+  }
+
+  .so-head {
+    gap: 0.75rem;
+  }
+}

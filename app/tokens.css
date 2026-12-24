@@ -1,0 +1,86 @@
+/*
+ * The chosen look, written by Tellop when the look-and-feel step was approved.
+ *
+ * Whole-file: Tellop rewrites this file rather than editing parts of it, so
+ * anything added here is replaced the next time the look changes. Everything
+ * else reads these names - see app/globals.css.
+ *
+ * The app is light. The .dark set below is the same theme's dark half, kept
+ * for later: nothing here or in the app turns it on, and nothing should be
+ * added that does.
+ */
+
+:root {
+  color-scheme: light;
+  --background: #dde3da;
+  --foreground: #1a1d19;
+  --card: #f7f7f2;
+  --card-foreground: #1a1d19;
+  --popover: #f7f7f2;
+  --popover-foreground: #1a1d19;
+  --primary: #20251f;
+  --primary-foreground: #f7f7f2;
+  --secondary: #ccd5c8;
+  --secondary-foreground: #1a1d19;
+  --muted: #e9ede5;
+  --muted-foreground: #465044;
+  --accent: #cfd9ca;
+  --accent-foreground: #1a1d19;
+  --destructive: #87204a;
+  --destructive-foreground: #ffffff;
+  --border: #b5c0b0;
+  --input: #75836f;
+  --ring: #20251f;
+  --chart-1: #c9381b;
+  --chart-2: #2c6a4c;
+  --chart-3: #9a6a14;
+  --chart-4: #4d6782;
+  --chart-5: #75836f;
+  --sidebar: #ccd5c8;
+  --sidebar-foreground: #1a1d19;
+  --sidebar-primary: #2c6a4c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #bcc8b7;
+  --sidebar-accent-foreground: #1a1d19;
+  --sidebar-border: #b5c0b0;
+  --sidebar-ring: #20251f;
+  --radius: 3px;
+  --shadow: 0 1px 1px rgba(26, 29, 25, 0.12), 0 10px 22px -14px rgba(26, 29, 25, 0.45);
+}
+
+.dark {
+  --background: #161a16;
+  --foreground: #ecefe8;
+  --card: #232923;
+  --card-foreground: #ecefe8;
+  --popover: #232923;
+  --popover-foreground: #ecefe8;
+  --primary: #ecefe8;
+  --primary-foreground: #161a16;
+  --secondary: #343c33;
+  --secondary-foreground: #ecefe8;
+  --muted: #1d221d;
+  --muted-foreground: #b0baac;
+  --accent: #3a4339;
+  --accent-foreground: #ecefe8;
+  --destructive: #f2a0c0;
+  --destructive-foreground: #2c0a18;
+  --border: #3f493d;
+  --input: #7f8d7a;
+  --ring: #ecefe8;
+  --chart-1: #ee5a38;
+  --chart-2: #6fbf95;
+  --chart-3: #d8a545;
+  --chart-4: #8fabc9;
+  --chart-5: #8b9986;
+  --sidebar: #343c33;
+  --sidebar-foreground: #ecefe8;
+  --sidebar-primary: #6fbf95;
+  --sidebar-primary-foreground: #0f1c15;
+  --sidebar-accent: #434d42;
+  --sidebar-accent-foreground: #ecefe8;
+  --sidebar-border: #3f493d;
+  --sidebar-ring: #ecefe8;
+  --radius: 3px;
+  --shadow: 0 1px 1px rgba(0, 0, 0, 0.4), 0 10px 22px -14px rgba(0, 0, 0, 0.8);
+}
